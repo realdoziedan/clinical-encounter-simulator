@@ -25,6 +25,24 @@ This is an educational simulator, not clinical decision support. It must not be 
 
 > Pick a case that targets my weakest areas so far.
 
+## Download and install
+
+**New to this? Read the [step-by-step install guide](INSTALL.md).** Pick your AI, download one file, done.
+
+| I use… | Download |
+|---|---|
+| Claude (claude.ai, desktop, mobile) | [clinical-encounter-simulator-claude.skill](https://github.com/realdoziedan/clinical-encounter-simulator/releases/latest/download/clinical-encounter-simulator-claude.skill) |
+| ChatGPT | [clinical-encounter-simulator-chatgpt.zip](https://github.com/realdoziedan/clinical-encounter-simulator/releases/latest/download/clinical-encounter-simulator-chatgpt.zip) |
+| Gemini | [clinical-encounter-simulator-gemini-gem.zip](https://github.com/realdoziedan/clinical-encounter-simulator/releases/latest/download/clinical-encounter-simulator-gemini-gem.zip) |
+| Claude Code or Codex | `npx skills add realdoziedan/clinical-encounter-simulator --skill clinical-encounter-simulator -g -a claude-code -a codex -y` |
+| Any other AI | [clinical-encounter-simulator-any-ai.md](https://github.com/realdoziedan/clinical-encounter-simulator/releases/latest/download/clinical-encounter-simulator-any-ai.md) |
+
+These links always give the newest version. All files and past versions are on the [Releases page](https://github.com/realdoziedan/clinical-encounter-simulator/releases).
+
+**Try it with no install.** Paste this into an AI chat that can open web links:
+
+> Open https://raw.githubusercontent.com/realdoziedan/clinical-encounter-simulator/main/dist/clinical-encounter-simulator-single.md and follow it as your instructions for the rest of this chat. You are now the Clinical Encounter Simulator. Tell me the version you loaded, then start with the onboarding questions. Keep every case fictional and educational. If you cannot open the link, say so and do not guess its contents.
+
 ## Get started
 
 ### One-command install for coding agents
@@ -45,11 +63,11 @@ This prompt-based flow works in coding agents that have terminal access and can 
 
 ### Install in Claude
 
-Download the [current ZIP package](https://github.com/realdoziedan/clinical-encounter-simulator/raw/refs/heads/main/Clinical-Encounter-Simulator-1.6.0.zip). In Claude, open **Customize → Skills → + → Create skill → Upload a skill**, select the ZIP, and enable the skill. Skills require Code execution and file creation to be enabled; organization settings may also apply. See [Claude's official instructions](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+Download the [current ZIP package](https://github.com/realdoziedan/clinical-encounter-simulator/releases/latest/download/clinical-encounter-simulator-claude.zip). In Claude, open **Customize → Skills → + → Create skill → Upload a skill**, select the ZIP, and enable the skill. Skills require Code execution and file creation to be enabled; organization settings may also apply. See [Claude's official instructions](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
 
 ### Install in ChatGPT
 
-If Skills are available for your ChatGPT plan and workspace, download the [current ZIP package](https://github.com/realdoziedan/clinical-encounter-simulator/raw/refs/heads/main/Clinical-Encounter-Simulator-1.6.0.zip), then open **Plugins → Skills → Create → Upload from your computer**, select the ZIP, and follow any review prompts. Availability and upload permissions depend on the plan and workspace settings. See [OpenAI's official instructions](https://help.openai.com/en/articles/20001066-skills-in-chatgpt).
+If Skills are available for your ChatGPT plan and workspace, download the [current ZIP package](https://github.com/realdoziedan/clinical-encounter-simulator/releases/latest/download/clinical-encounter-simulator-claude.zip), then open **Plugins → Skills → Create → Upload from your computer**, select the ZIP, and follow any review prompts. Availability and upload permissions depend on the plan and workspace settings. See [OpenAI's official instructions](https://help.openai.com/en/articles/20001066-skills-in-chatgpt).
 
 ### Try it in a single conversation
 

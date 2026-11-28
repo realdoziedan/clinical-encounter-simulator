@@ -1,0 +1,12 @@
+{
+  "name": "clinical-encounter-simulator",
+  "title": "Clinical Encounter Simulator",
+  "repo": "realdoziedan/clinical-encounter-simulator",
+  "version_file": "SKILL.md",
+  "changelog": "docs/VERSIONING_AND_MAINTENANCE.md",
+  "single_file": "dist/clinical-encounter-simulator-single.md",
+  "gemini_kit": "dist/clinical-encounter-simulator-gemini-gem",
+  "skill_include": ["SKILL.md", "README.md", "LICENSE", "SOURCE_MASTER_STATUS.md", "references", "docs", "templates", "source-masters"],
+  "live_prompt": "Open {RAW_URL} and follow it as your instructions for the rest of this chat. You are now the Clinical Encounter Simulator. Tell me the version you loaded, then start with the onboarding questions. Keep every case fictional and educational. If you cannot open the link, say so and do not guess its contents.",
+  "disclaimer": "Educational simulator for medical training only. Not clinical decision support: never use it to diagnose or manage a real patient."
+}
