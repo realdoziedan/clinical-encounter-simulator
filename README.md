@@ -1,6 +1,6 @@
 # Clinical Encounter Simulator
 
-**Version 1.6.0** · Practise real consultations before they count.
+**Version 1.7.0** · Practise real consultations before they count.
 
 The Clinical Encounter Simulator turns your AI assistant into a standardized patient and examiner for medical education. You run the encounter from first question to management plan, as you would in a board exam station or on a real ward, then get a scored debrief and coaching on exactly what to improve. It runs as a skill in Claude, ChatGPT, Codex, Gemini and other AI assistants.
 
@@ -10,10 +10,10 @@ This is an educational simulator, not clinical decision support. It must not be 
 
 - **Realistic fictional patients** across internal medicine, surgery, paediatrics, obstetrics and gynaecology, psychiatry, primary care, emergency and critical care, and infectious and tropical medicine.
 - **The full encounter:** history, examination, investigations, assessment and differential, management with dynamic reassessment, then counselling and follow-up.
-- **Board exam and real-life practice:** set an exam or specialty focus, choose your setting and resources, and practise under exam-style conditions or with coaching.
+- **Board exam and real-life practice:** set one or more examination goals or a specialty focus, choose your setting and resources, and practise under exam-style conditions or with coaching.
 - **Scored debrief:** evidence-based feedback on each stage, a separate patient-safety classification, and concrete next steps.
 - **Adaptive difficulty:** five tiers that follow your performance, or a tier you choose.
-- **Progress tracking (opt-in):** a learner profile that remembers your weak areas and picks cases to target them.
+- **Progress tracking (opt-in):** separate exposure and competency records, learning remediation, and learner-specific examination profiles. Prepare for one or multiple exams without mixing their blueprints.
 
 ## Try saying
 
@@ -89,7 +89,7 @@ Each learner controls their own profile and training records. Persistent trackin
 - [`templates/`](templates/): learner profile and progress/session record templates.
 - [`tests/`](tests/): manual fixtures and executable package-integrity checks.
 - [`source-masters/`](source-masters/): preserved original Library source master.
-- [`dist/`](dist/): ready-made editions, rebuilt automatically on every change: `clinical-encounter-simulator-single.md` (one file, for platforms that accept a single file) and `clinical-encounter-simulator-gemini-gem.zip` (a 9-file Gemini Gem kit with setup instructions).
+- [`dist/`](dist/): ready-made editions, rebuilt automatically on every change: `clinical-encounter-simulator-single.md` (one file, for platforms that accept a single file) and `clinical-encounter-simulator-gemini-gem.zip` (a 10-file Gemini Gem kit with setup instructions).
 
 ## Feedback and contributions
 

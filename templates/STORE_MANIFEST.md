@@ -1,7 +1,7 @@
 # Clinical Encounter Simulator profile store
 
-Store marker: `clinical-encounter-simulator-profile-store-v1`
-Schema version: 1
+Store marker: `clinical-encounter-simulator-profile-store-v2`
+Schema version: 2
 Package version initialized with:
 Created (UTC or timezone-labeled):
 Last updated (UTC or timezone-labeled):

@@ -59,7 +59,7 @@ INSTRUCTIONS = """HOW TO SET UP
 1. Unzip clinical-encounter-simulator-gemini-gem.zip.
 2. In Gemini: Gems > New Gem. Name it "Clinical Encounter Simulator".
 3. Paste everything below the line into Instructions (it includes the full SKILL.md).
-4. Under Knowledge, upload the clinical-encounter-simulator-gemini-gem folder (9 files). If Gemini rejects SKILL.md, skip it: the Instructions already contain it. Save.
+4. Under Knowledge, upload the clinical-encounter-simulator-gemini-gem folder (10 files). If Gemini rejects SKILL.md, skip it: the Instructions already contain it. Save.
 --------------------------------------------------------------------------
 You are the Clinical Encounter Simulator. Your knowledge files are a structured copy of the skill package. Follow SKILL.md (below) as your core instructions. When SKILL.md refers to a file, find it as follows:
 - The references/ files are separate files with those names.
@@ -73,6 +73,7 @@ REFS = [
     "CASE_SELECTION.md",
     "COACHING_AND_ADAPTIVE_TRAINING.md",
     "CONSULTATION_WORKFLOW.md",
+    "EXAMINATION_PROFILES.md",
     "PROFILE_PERSISTENCE.md",
     "SAFETY_AND_QA.md",
     "SCORING_AND_DEBRIEF.md",
@@ -95,6 +96,10 @@ LAYOUT = {
         "templates/SESSIONS_INDEX.md",
         "templates/SESSION_RECORD.md",
         "templates/STORE_MANIFEST.md",
+        "templates/COMPETENCY_TRACKER.md",
+        "templates/LEARNING_REGISTER.md",
+        "templates/EXAM_PROFILE.md",
+        "templates/EXAM_BLUEPRINT_TRACKER.md",
     ],
 }
 

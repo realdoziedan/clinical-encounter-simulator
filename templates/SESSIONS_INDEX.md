@@ -1,6 +1,6 @@
 # Session index
 
-Schema version: 1  
+Schema version: 2  
 Last updated (UTC or timezone-labeled):
 
 One row for each saved session record. The session ID is the deduplication key; do not add the same ID twice. For Google Drive, this table is a Google Sheet with the same column names.

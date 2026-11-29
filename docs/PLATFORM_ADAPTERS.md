@@ -31,10 +31,10 @@ At onboarding, offer one-time storage choices: platform-private storage, a priva
 
 ### Search, reuse, or create
 
-1. Search the connected account's My Drive for a `CES_STORE_MANIFEST` file with the expected schema marker. This marker distinguishes the simulator store from unrelated folders with similar names.
+1. Search the connected account's My Drive for a `CES_STORE_MANIFEST` file with the store marker (`clinical-encounter-simulator-profile-store-v2`, or `-v1` for a store created before version 1.7.0). This marker distinguishes the simulator store from unrelated folders with similar names. Reuse a v1 store and upgrade it as described in `../references/PROFILE_PERSISTENCE.md`.
 2. If exactly one valid manifest exists, read it and its profile index, then reuse the matching learner profile. If one store contains a single profile, use it without asking the learner to choose. If there are several profiles, ask which profile they own/use.
 3. If no valid manifest exists, search for the exact folder `Clinical Encounter Simulator - Profile Store`. Reuse it only if it is empty or already has the simulator's expected `profiles/` layout. Do not adopt a folder with unrelated contents.
-4. If no suitable folder exists, create `My Drive/Clinical Encounter Simulator - Profile Store/`, then the `profiles/default/` and `profiles/default/sessions/` folders. Add the manifest, profile-index Sheet, profile Doc, progress Doc, and session-index Sheet from the templates. Use a non-identifying profile key; create one default profile unless the learner explicitly says the Drive folder is shared by multiple learners.
+4. If no suitable folder exists, create `My Drive/Clinical Encounter Simulator - Profile Store/`, then the `profiles/default/` and `profiles/default/sessions/` folders. Add the manifest, profile-index Sheet, profile Doc, progress Doc, session-index Sheet, competency-tracker Sheet and learning-register Sheet from the templates. Add `examinations/<exam-key>/` only for exam goals the learner selected. Use a non-identifying profile key; create one default profile unless the learner explicitly says the Drive folder is shared by multiple learners.
 5. If multiple candidate stores exist, a candidate has unexpected contents, or the folder's sharing status cannot be checked and the learner needs private storage, stop and ask a short clarifying question. Do not guess or change sharing permissions.
 6. Read back the manifest, profile index, and initialized profile/session index. Confirm the setup only after successful verification.
 
@@ -50,8 +50,13 @@ My Drive/Clinical Encounter Simulator - Profile Store/
     LEARNER_PROFILE (Google Doc)
     PROGRESS_REVIEW (Google Doc)
     SESSIONS_INDEX (Google Sheet)
+    COMPETENCY_TRACKER (Google Sheet)
+    LEARNING_REGISTER (Google Sheet)
     sessions/
       <session-id> (Google Doc)
+    examinations/<exam-key>/          (one per selected exam goal)
+      EXAM_PROFILE (Google Doc)
+      EXAM_BLUEPRINT_TRACKER (Google Sheet: Blueprint and Objectives tabs)
 ```
 
 Keep the folder private to the learner. If multiple people share it, use separate profile subfolders and resolve the active profile before any read or write. Include a `last_updated` timestamp and schema version in the profile and index. For concurrent sessions, read the latest revision just before writing; if it changed since it was loaded, re-read and merge or pause for the learner rather than silently overwriting another update. Session IDs remain the deduplication key.
@@ -70,7 +75,11 @@ For a writable OpenClaw-style workspace, use this layout outside the installed s
     LEARNER_PROFILE.md
     PROGRESS_REVIEW.md
     SESSIONS_INDEX.md
+    COMPETENCY_TRACKER.md
+    LEARNING_REGISTER.md
     sessions/<session-id>.md
+    examinations/<exam-key>/EXAM_PROFILE.md
+    examinations/<exam-key>/EXAM_BLUEPRINT_TRACKER.md
 ```
 
 Use the platform's equivalent private project or workspace scope elsewhere. A profile key should be a short, non-identifying label. If the host identity already isolates one learner, use a neutral key such as `default`; do not ask for a second label unnecessarily.

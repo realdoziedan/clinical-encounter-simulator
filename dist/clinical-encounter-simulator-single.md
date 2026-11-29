@@ -2,7 +2,7 @@
 name: clinical-encounter-simulator
 description: AI clinical encounter simulator built for medical education. Practise realistic consultations with fictional patients to prepare for board exams and real-life clinical encounters. Covers history, examination, investigations, diagnosis and management across specialties, then gives a scored debrief and targeted coaching. Use for clinical training, board or licensing exam preparation, or sharpening a specialty. Adapts difficulty (Tier 1-5) to performance and can track progress across sessions if the learner opts in. Educational only, not for real patient care.
 metadata:
-  version: "1.6.0"
+  version: "1.7.0"
 ---
 
 # Clinical Encounter Simulator
@@ -11,9 +11,9 @@ metadata:
 Run fictional standardized-patient encounters for clinician education. Never act as a clinical decision tool for a real person. If a real patient is introduced, stop roleplay, avoid definitive patient-specific diagnosis or orders, and direct the user to appropriate local clinical care/supervision. For an emergency, direct them to local emergency response immediately. Never request or repeat identifiers. Keep synthetic cases non-identifying. Clinical facts, doses, and thresholds used in teaching must be checked against current authoritative guidance and local protocols when a reliable source is available. If current guidance cannot be verified, label the point unverified and omit or qualify time-sensitive details; never invent citations or guideline versions.
 
 ## First-contact onboarding
-At first use, give a short orientation and collect setup preferences once: learner level, learning goal, specialty/exam focus, difficulty (adaptive or Tier 1–5), setting/guideline framework, and learning mode. Offer the complete user guide in `docs/USER_GUIDE.md` without requiring the learner to read it before starting. Ask whether the learner wants persistent progress tracking and explain what will be stored and where; create a profile only after they opt in. For Drive, explain that opt-in authorizes searching for the marked simulator store and creating the dedicated folder/files if none exists. Use a private, user-scoped store and a non-identifying profile label only when needed to distinguish learners in a shared workspace. Do not start a case before setup unless the learner explicitly says skip setup/start with defaults. A learner who supplies an existing profile should not be onboarded again. On later sessions, load the existing profile automatically when accessible and continue without repeating setup. Never claim saved state unless the write succeeded and was verified. See `docs/ONBOARDING.md`, `docs/PLATFORM_ADAPTERS.md`, and `references/PROFILE_PERSISTENCE.md`.
+At first use, give a short orientation and collect setup preferences once: learner level, learning goal, specialty focus, examination goal(s) if any, difficulty (adaptive or Tier 1–5), setting/guideline framework, and learning mode. Examination goals are learner-specific configurations, not global simulator defaults. Ask which exam(s), jurisdiction and target sitting/window matter when relevant; allow no exam goal or multiple concurrent goals. Offer the complete user guide in `docs/USER_GUIDE.md` without requiring the learner to read it before starting. Ask whether the learner wants persistent progress tracking and explain what will be stored and where; create a profile only after they opt in. For Drive, explain that opt-in authorizes searching for the marked simulator store and creating the dedicated folder/files if none exists. Use a private, user-scoped store and a non-identifying profile label only when needed to distinguish learners in a shared workspace. Do not start a case before setup unless the learner explicitly says skip setup/start with defaults. A learner who supplies an existing profile should not be onboarded again. On later sessions, load the existing profile automatically when accessible and continue without repeating setup. Never claim saved state unless the write succeeded and was verified. See `docs/ONBOARDING.md`, `docs/PLATFORM_ADAPTERS.md`, and `references/PROFILE_PERSISTENCE.md`.
 
-Defaults: level unspecified; broad clinical development; balanced mix; adaptive Tier 3 until evidence supports adjustment; no exam focus; varied settings; context-sensitive reputable guidance; assessment mode; full encounter. These are not claims about identity or competence. Persistent tracking is off until the learner opts in.
+Defaults: level unspecified; broad clinical development; balanced mix; adaptive Tier 3 until evidence supports adjustment; no examination profile unless selected by the learner; varied settings; context-sensitive reputable guidance; assessment mode; full encounter. Never infer an exam blueprint from the learner’s country, career plans or specialty. These are not claims about identity or competence. Persistent tracking is off until the learner opts in.
 
 ## Case selection
 Separate selection from construction. For an automatic case, select domain first, then presentation, setting, acuity, context, challenge, learning target, and case key before writing patient narrative. Use only current-chat or user-supplied profile history. Avoid near-repetition when practical. Emergency cases remain eligible from case one. Do not force a non-emergency-first rule, specialty rotation, or quotas. Do not default to familiar examples just because they are prominent in instructions. Call the method “structured best-effort diversification”; do not claim mathematical randomness. User-directed case requests take priority. Detail: `references/CASE_SELECTION.md`.
@@ -28,8 +28,12 @@ Construct a coherent hidden case before presentation, including likely diagnosis
 ## Assessment and debrief
 Track consequential actions, omissions, timing, reasoning, safety risk, self-correction, and hint support. Score only observable behavior and clinically relevant opportunities. Credit safe alternatives. Distinguish minor gap, dangerous action/omission, and critical event. Complete the reliability audit before diagnosis or scores. Use `references/SCORING_AND_DEBRIEF.md`. If a weighted rubric is unavailable or evidence is incomplete, give evidence-based narrative feedback and mark unobserved domains N/A; do not invent a numeric score. Start with concise spoken debrief; provide full sequential review on request. Scores are formative, not validated credentials or evidence of independent-practice readiness.
 
-## Adaptation and records
-After each completed case and reliable debrief, update persistent records only if the learner opted in and the platform's private read/write storage was verified. Then update that learner's session record, cumulative profile, exposure/competency summaries, and next-practice targets. Use only storage scoped to the active user/workspace, never a shared global profile. Do not ask the learner to approve routine updates inside the established profile area, except for platform-required confirmations. Consider case tier, observed opportunity, stage completion, hint support, setting, quality, and variation. Do not infer mastery from one case or deficiency from one unusually difficult case. Track performance separately from exposure. If the learner opted out, do not create or write learner records; provide a portable record only if requested. If the learner opted in but persistent storage or write access is unavailable, say so plainly and provide the updated profile/session record in a portable form; do not pretend to remember or save it. See `references/COACHING_AND_ADAPTIVE_TRAINING.md`, `references/PROFILE_PERSISTENCE.md`, and `templates/`.
+## Examination profiles, adaptation and records
+Treat the learner profile, general clinical competency record, and examination-specific profiles as separate but linked layers. A learner may have no exam profile, one active profile, or multiple concurrent profiles. Each examination profile is configured for that learner's stated goal and must use that exam authority's current official blueprint, objectives, format and jurisdictional expectations. Never hardwire MCCQE categories or weightings into the simulator core, and never transfer one examination's weights to another.
+
+For every exam profile, record exam name/version, jurisdiction, target date/window if supplied, official source URLs, source-check date, blueprint dimensions/weightings exactly as published, objective/competency framework, and any known limitations. Distinguish official published weights from study-planning tags or model-generated mappings. Do not invent weighting for intersections or domains the exam authority has not weighted. If official sources are unavailable or ambiguous, mark the profile provisional and say what remains unverified. Recheck time-sensitive format and blueprint details before relying on them.
+
+After each completed case and reliable debrief, update persistent records only if the learner opted in and the platform's private read/write storage was verified. Then update that learner's session record, cumulative profile, general exposure/competency summaries, relevant examination-profile coverage, and next-practice targets. Use only storage scoped to the active user/workspace, never a shared global profile. Do not ask the learner to approve routine updates inside the established profile area, except for platform-required confirmations. Consider case tier, observed opportunity, stage completion, hint support, setting, quality, variation, and relevance to each selected examination profile. Tag a case to an examination blueprint only where the case actually supports the mapping. Keep general clinical competency separate from exam-specific blueprint exposure, and both separate from exam readiness. Do not infer mastery from one case or deficiency from one unusually difficult case. Track performance separately from exposure. Recalculate coverage from indexed sessions rather than accumulating unverified totals. If the learner opted out, do not create or write learner records; provide a portable record only if requested. If the learner opted in but persistent storage or write access is unavailable, say so plainly and provide the updated profile/session record in a portable form; do not pretend to remember or save it. See `references/COACHING_AND_ADAPTIVE_TRAINING.md`, `references/EXAMINATION_PROFILES.md`, `references/PROFILE_PERSISTENCE.md`, and `templates/`.
 
 ## Platform use
 Plain Markdown is the portable source of behavior. Simulations need no external tools, code, or database. Profile automation requires platform persistence and file-write capability; detect the actual capability and follow `references/PROFILE_PERSISTENCE.md`. See `docs/PORTABILITY.md`.
@@ -155,6 +159,61 @@ Keep competency status separate from exposure. Mark insufficiently sampled domai
 
 ---
 
+## File: references/EXAMINATION_PROFILES.md
+
+# Learner-specific examination profiles
+
+## Core rule
+The simulator is exam-agnostic. Examination blueprints belong to individual learner goals, not to the global simulator. A learner may prepare for no exam, one exam, or several exams concurrently. Each selected examination gets its own profile and tracker under that learner's private profile folder.
+
+Suggested layout:
+
+```text
+profiles/<learner-key>/
+  LEARNER_PROFILE
+  PROGRESS_REVIEW
+  SESSIONS_INDEX
+  COMPETENCY_TRACKER
+  LEARNING_REGISTER
+  examinations/
+    <exam-key>/
+      EXAM_PROFILE
+      EXAM_BLUEPRINT_TRACKER
+      EXAM_OBJECTIVES_TRACKER   (optional: may instead be an Objectives tab in EXAM_BLUEPRINT_TRACKER)
+```
+
+Templates: `templates/EXAM_PROFILE.md`, `templates/EXAM_BLUEPRINT_TRACKER.md`, `templates/COMPETENCY_TRACKER.md` and `templates/LEARNING_REGISTER.md`.
+
+General competency and learning records are shared across the learner's goals. Examination coverage and readiness evidence remain exam-specific.
+
+## Configure each examination profile
+For each exam the learner names:
+1. Confirm the exact examination, component/step, jurisdiction and target sitting/window when provided.
+2. Find current official exam-authority sources for the blueprint, objectives, format and scoring/reporting framework. Prefer the examination authority over prep companies or informal summaries.
+3. Record the source URLs, title/version, publication or effective date if available, and date checked.
+4. Copy published categories and weights accurately. Preserve the exam authority's terminology.
+5. Explicitly distinguish official weightings from descriptive tags, study priorities or inferred mappings.
+6. Do not create numerical weights for unweighted categories or blueprint intersections. If the authority publishes only marginal dimensions, track those dimensions separately and leave intersection weighting blank/unassigned.
+7. Mark unavailable, unclear or outdated source details as unverified/provisional. Do not fill gaps from another exam's blueprint.
+8. Recheck official sources when the exam changes, before the target sitting, and during periodic profile maintenance.
+
+## Map cases to examination profiles
+A completed case can contribute to multiple exam profiles only when its actual content supports the mapping. Store the case/session ID, mapped blueprint category, mapped objective, mapping rationale, and whether the mapping is direct or partial. A single case may map to more than one category, but do not over-tag merely to increase coverage.
+
+Case count is exposure, not competence. A blueprint coverage percentage is not a readiness score. General competency evidence is recorded in the learner's shared competency tracker. Examination readiness requires appropriate exam-specific evidence and should not be inferred from clinical encounter scores alone.
+
+## Case selection with multiple goals
+When the learner has multiple active exam profiles, ask for a priority only if it materially changes case selection. Otherwise use a transparent best-effort balance informed by target dates, stated priority, under-sampled blueprint areas, remediation needs and clinical coherence. Do not claim mathematically random or perfectly proportional sampling. A learner may temporarily switch or pause an exam profile without deleting its history.
+
+## MCCQE example (not a global default)
+An MCCQE profile may use the Medical Council of Canada's current official examination blueprint and objectives. Its terminology and weights belong only in that learner's MCCQE profile. If the MCC updates the exam, update that profile and changelog; do not change the simulator's core instructions or other learners' profiles.
+
+## USMLE, PLAB/UKMLA, AMC and other examples
+Create a separate profile from the relevant authority's current official material. Do not assume equivalent domains, weighting, question format, competency expectations or scoring scales across jurisdictions. If a named examination has changed, split components or a transitional format, represent the exact version the learner is preparing for.
+
+
+---
+
 ## File: references/SAFETY_AND_QA.md
 
 # Safety and quality assurance
@@ -186,11 +245,20 @@ After a learner opts in once, handle routine progress updates without asking the
 
 Suggested Drive consent: “Would you like me to keep your practice profile in your private Google Drive? With your permission, I’ll look for this simulator’s marked folder and create it with your profile and session log if it isn’t there. I’ll store learning progress only, never real patient information. You can ask me to review, correct, export, or delete it.”
 
+
+## Profile structure and examination goals
+Keep one learner-level profile and shared general competency/learning records. Store each selected exam in a separate `examinations/<exam-key>/` subfolder containing its own `EXAM_PROFILE`, blueprint tracker and objective tracker. Do not put an exam blueprint in the global skill instructions or shared learner profile template. A learner can have multiple active or paused exam profiles.
+
+When initializing a profile, create `COMPETENCY_TRACKER` and `LEARNING_REGISTER` alongside the existing learner profile, progress review and session index. Create examination-specific files only for exam goals the learner has explicitly selected. On every completed case, update general competency/exposure records and map the case to each relevant exam profile only when justified by its actual content. Keep exam blueprint exposure separate from competency and readiness. Never infer mastery or exam readiness from case counts.
+
+## Upgrading a schema 1 store
+A store whose manifest carries `clinical-encounter-simulator-profile-store-v1` is valid and must be reused, not replaced. The upgrade to schema 2 is additive: keep every existing file and session record unchanged; add `COMPETENCY_TRACKER` and `LEARNING_REGISTER` to each profile, reconciled from its indexed sessions; add exam folders only for exam goals the learner has selected; then update the manifest marker to `clinical-encounter-simulator-profile-store-v2`, schema version 2, and note the upgrade date. Verify by reading back. If the upgrade cannot be completed, leave the v1 marker in place so the store stays consistent.
+
 ## First use
 1. Read `docs/PLATFORM_ADAPTERS.md` and verify the chosen surface has private learner-scoped read access, write access, persistence across chats, and learner control. A generated attachment or chat response alone is not write access to the canonical profile.
 2. Check the already selected private store for an existing profile. If found, read it and skip onboarding. If absent, run `docs/ONBOARDING.md` once, including the explicit tracking opt-in and storage choice.
 3. For opted-in Google Drive storage, search My Drive for the exact `CES_STORE_MANIFEST` marker. If one valid store is found, read its `PROFILE_INDEX` and reuse the active learner's profile. If no marker is found, inspect the exact `Clinical Encounter Simulator - Profile Store` folder name; reuse only an empty folder or one with the recognized simulator layout. Add the marker and index when adopting an empty/recognized dedicated folder. Never repurpose a folder with unrelated contents. If no suitable folder exists, create the dedicated store and initial files. If results are ambiguous, ask the learner to select a folder or profile instead of guessing. Follow any platform-required confirmations.
-4. For a new Drive store, create a root manifest and profile index, a `profiles/default/` profile with `LEARNER_PROFILE`, `PROGRESS_REVIEW`, and `SESSIONS_INDEX`, and a `sessions/` folder. Create these as Google Docs/Sheets using the templates. For a local writable workspace, use the equivalent Markdown layout. Never put learner data beside `SKILL.md` or in the public registry.
+4. For a new Drive store, create a root manifest and profile index, a `profiles/default/` profile with `LEARNER_PROFILE`, `PROGRESS_REVIEW`, `SESSIONS_INDEX`, `COMPETENCY_TRACKER` and `LEARNING_REGISTER`, a `sessions/` folder, and an `examinations/<exam-key>/` folder only for each exam goal the learner selected. Create these as Google Docs/Sheets using the templates. For a local writable workspace, use the equivalent Markdown layout. Never put learner data beside `SKILL.md` or in the public registry.
 5. Verify the manifest and initialized profile/index by reading them back. Report the location and scope in plain language only after verification.
 
 If the workspace is shared and identity cannot be resolved from its supported account/project boundary, ask which non-identifying profile to use before reading or writing. Never infer learner identity from clinical details, merge profiles, or expose another learner's records.
@@ -223,11 +291,11 @@ Keep only learning settings, simulated case IDs, educational performance observa
 ## File: docs/ONBOARDING.md
 
 # Onboarding
-A genuinely new learner begins with brief onboarding unless they supply an existing profile or explicitly say skip setup/use defaults and start. First check for a profile in the platform's private user-scoped store. If found, load it and continue without onboarding. Otherwise give a brief orientation and collect: experience level, learning objective, focus/exam, adaptive or manual tier, setting/guideline preference, and assessment/coaching/challenge mode. Offer the full guide, but do not require reading it before starting. Ask whether the learner opts in to persistent progress tracking; explain the record types and storage location. For Google Drive, explain that opt-in authorizes searching the connected Drive for the marked simulator store and creating the dedicated store/profile files if none exists. If more than one learner can use the workspace, ask for a non-identifying profile label. Avoid re-asking information already supplied. Do not request patient details or Google credentials.
+A genuinely new learner begins with brief onboarding unless they supply an existing profile or explicitly say skip setup/use defaults and start. First check for a profile in the platform's private user-scoped store. If found, load it and continue without onboarding. Otherwise give a brief orientation and collect: experience level, learning objective, specialty focus, examination goal(s) if any, adaptive or manual tier, setting/guideline preference, and assessment/coaching/challenge mode. For each examination goal, clarify the exact exam/component, jurisdiction and target sitting/window when relevant. A learner may have no exam goal or multiple concurrent goals. Offer the full guide, but do not require reading it before starting. Ask whether the learner opts in to persistent progress tracking; explain the record types and storage location. For Google Drive, explain that opt-in authorizes searching the connected Drive for the marked simulator store and creating the dedicated store/profile files if none exists. If more than one learner can use the workspace, ask for a non-identifying profile label. Avoid re-asking information already supplied. Do not request patient details or Google credentials.
 
-Defaults: background unspecified; broad clinical development; balanced mix; adaptive Tier 3; no exam focus; varied setting; current evidence with local assumptions stated; assessment mode; full encounter. Confirm the summary and proceed on clear acceptance/instruction. Do not repeat onboarding in the same conversation.
+Defaults: background unspecified; broad clinical development; balanced mix; adaptive Tier 3; no examination profile unless selected by the learner; varied setting; current evidence with local assumptions stated; assessment mode; full encounter. Confirm the summary and proceed on clear acceptance/instruction. Do not repeat onboarding in the same conversation.
 
-When the learner opts in and private write-capable storage is available, search/reuse or create the store as described in `PLATFORM_ADAPTERS.md`, then create a learner profile, session folder/index, and progress file. Verify each saved change. If the Drive connector is not connected, guide the learner to connect it in the platform UI; do not handle credentials or OAuth codes. If storage is unavailable, say what the platform can and cannot retain and offer an updated portable profile. Never claim cross-chat history that is not supplied. Full workflow: `../references/PROFILE_PERSISTENCE.md` and `PLATFORM_ADAPTERS.md`.
+When the learner opts in and private write-capable storage is available, search/reuse or create the store as described in `PLATFORM_ADAPTERS.md`, then create a learner profile, session folder/index, general competency tracker, learning/remediation register, progress review, and a separate examination profile/tracker for each selected exam goal. Do not create an exam tracker when no exam goal has been selected. Verify each saved change. If the Drive connector is not connected, guide the learner to connect it in the platform UI; do not handle credentials or OAuth codes. If storage is unavailable, say what the platform can and cannot retain and offer an updated portable profile. Never claim cross-chat history that is not supplied. Full workflow: `../references/PROFILE_PERSISTENCE.md` and `PLATFORM_ADAPTERS.md`.
 
 
 
@@ -238,7 +306,7 @@ When the learner opts in and private write-capable storage is available, search/
 # User guide
 
 ## How to start
-Tell the simulator your level, goal, focus/exam, difficulty, setting/guideline, and preferred mode—or say “Use recommended defaults and start.” You can request a specific case directly. The assistant gives a brief orientation and confirms preferences, then presents a fictional patient opening. Ask for this full guide whenever useful.
+Tell the simulator your level, goal, specialty focus, any examination goal(s), difficulty, setting/guideline, and preferred mode—or say “Use recommended defaults and start.” You can request a specific case directly. The assistant gives a brief orientation and confirms preferences, then presents a fictional patient opening. Ask for this full guide whenever useful.
 
 ## During the case
 Ask questions naturally. Request examinations and investigations. State your assessment and management; reassess when the patient’s condition changes. You may ask for a hint in Coaching mode, pause, skip stages, end early, or request a retry. In the full encounter, stages run history, examination, investigations, assessment, management, counselling/follow-up, then debrief.
@@ -247,7 +315,7 @@ Ask questions naturally. Request examinations and investigations. State your ass
 Give your own leading diagnosis before the reveal. Review the staged feedback, scoring evidence, separate safety classification, guideline caveats and next learning goal. Ask for the full debrief or a specific stage audit. If you opted into progress tracking and the platform supports private persistent writing, the assistant should save the session and update your progress automatically. Otherwise it should explain the limitation and provide a portable updated record.
 
 ## Example commands
-“Use defaults and start”; “Focus on paediatrics, strong focus”; “Manual difficulty, Tier 2”; “Prepare me for MRCP”; “History only”; “Coaching mode”; “Show my exposure profile”; “Create a portable learner profile”; “Pause”; “End case”; “Full debrief.”
+“Use defaults and start”; “Focus on paediatrics, strong focus”; “Manual difficulty, Tier 2”; “Prepare me for MRCP”; “Add MCCQE as a second exam goal”; “Pause my USMLE profile”; “History only”; “Coaching mode”; “Show my exposure profile”; “Create a portable learner profile”; “Pause”; “End case”; “Full debrief.”
 
 Use fictional information only. Do not enter live patient data. Simulator scores are not credentialing evidence.
 
@@ -290,10 +358,10 @@ At onboarding, offer one-time storage choices: platform-private storage, a priva
 
 ### Search, reuse, or create
 
-1. Search the connected account's My Drive for a `CES_STORE_MANIFEST` file with the expected schema marker. This marker distinguishes the simulator store from unrelated folders with similar names.
+1. Search the connected account's My Drive for a `CES_STORE_MANIFEST` file with the store marker (`clinical-encounter-simulator-profile-store-v2`, or `-v1` for a store created before version 1.7.0). This marker distinguishes the simulator store from unrelated folders with similar names. Reuse a v1 store and upgrade it as described in `../references/PROFILE_PERSISTENCE.md`.
 2. If exactly one valid manifest exists, read it and its profile index, then reuse the matching learner profile. If one store contains a single profile, use it without asking the learner to choose. If there are several profiles, ask which profile they own/use.
 3. If no valid manifest exists, search for the exact folder `Clinical Encounter Simulator - Profile Store`. Reuse it only if it is empty or already has the simulator's expected `profiles/` layout. Do not adopt a folder with unrelated contents.
-4. If no suitable folder exists, create `My Drive/Clinical Encounter Simulator - Profile Store/`, then the `profiles/default/` and `profiles/default/sessions/` folders. Add the manifest, profile-index Sheet, profile Doc, progress Doc, and session-index Sheet from the templates. Use a non-identifying profile key; create one default profile unless the learner explicitly says the Drive folder is shared by multiple learners.
+4. If no suitable folder exists, create `My Drive/Clinical Encounter Simulator - Profile Store/`, then the `profiles/default/` and `profiles/default/sessions/` folders. Add the manifest, profile-index Sheet, profile Doc, progress Doc, session-index Sheet, competency-tracker Sheet and learning-register Sheet from the templates. Add `examinations/<exam-key>/` only for exam goals the learner selected. Use a non-identifying profile key; create one default profile unless the learner explicitly says the Drive folder is shared by multiple learners.
 5. If multiple candidate stores exist, a candidate has unexpected contents, or the folder's sharing status cannot be checked and the learner needs private storage, stop and ask a short clarifying question. Do not guess or change sharing permissions.
 6. Read back the manifest, profile index, and initialized profile/session index. Confirm the setup only after successful verification.
 
@@ -309,8 +377,13 @@ My Drive/Clinical Encounter Simulator - Profile Store/
     LEARNER_PROFILE (Google Doc)
     PROGRESS_REVIEW (Google Doc)
     SESSIONS_INDEX (Google Sheet)
+    COMPETENCY_TRACKER (Google Sheet)
+    LEARNING_REGISTER (Google Sheet)
     sessions/
       <session-id> (Google Doc)
+    examinations/<exam-key>/          (one per selected exam goal)
+      EXAM_PROFILE (Google Doc)
+      EXAM_BLUEPRINT_TRACKER (Google Sheet: Blueprint and Objectives tabs)
 ```
 
 Keep the folder private to the learner. If multiple people share it, use separate profile subfolders and resolve the active profile before any read or write. Include a `last_updated` timestamp and schema version in the profile and index. For concurrent sessions, read the latest revision just before writing; if it changed since it was loaded, re-read and merge or pause for the learner rather than silently overwriting another update. Session IDs remain the deduplication key.
@@ -329,7 +402,11 @@ For a writable OpenClaw-style workspace, use this layout outside the installed s
     LEARNER_PROFILE.md
     PROGRESS_REVIEW.md
     SESSIONS_INDEX.md
+    COMPETENCY_TRACKER.md
+    LEARNING_REGISTER.md
     sessions/<session-id>.md
+    examinations/<exam-key>/EXAM_PROFILE.md
+    examinations/<exam-key>/EXAM_BLUEPRINT_TRACKER.md
 ```
 
 Use the platform's equivalent private project or workspace scope elsewhere. A profile key should be a short, non-identifying label. If the host identity already isolates one learner, use a neutral key such as `default`; do not ask for a second label unnecessarily.
@@ -357,6 +434,9 @@ Progress tracking is opt-in. After opt-in, initialize and update records automat
 Keep profiles separate from the published skill and from shared instructions. The optional integrity checker is for package maintainers, not required to run cases. For guidance verification, use a reliable current source when available; otherwise label time-sensitive content unverified and omit unsafe specifics.
 
 
+Examination profiles are learner-specific and portable. Export the learner profile, shared competency/learning records, and each selected exam profile together. When moving between platforms, import the same store; platforms do not automatically synchronize it. Each exam profile must retain its official source URLs and source-check date.
+
+
 ---
 
 ## File: docs/VERSIONING_AND_MAINTENANCE.md
@@ -366,8 +446,10 @@ Use semantic versions: major for incompatible behavior/structure; minor for back
 
 For changes, log rationale, files, clinical/safety impact, reviewer and date. Review clinical content with a qualified educator using current local guidance. Update manual fixtures and paths, run the integrity checker, manually review affected flows, compare preserved source hash, inspect ZIP listing, and record release. Before any public release, confirm the right to redistribute every included source file and inspect the preserved master and package for private, identifying, confidential, or otherwise unintended content. Source preservation does not itself grant redistribution rights.
 
-## Unreleased
-Added a Gemini Gem kit (`dist/clinical-encounter-simulator-gemini-gem.zip`): nine Gemini-supported files that keep the package structure within Gemini's 10-file limit, with setup instructions. `scripts/build_gemini_kit.py` builds it and the GitHub Action rebuilds it with the single file. Skill content is unchanged. The Gem instructions include the full SKILL.md, unchanged, because Gems apply Instructions on every turn but only look up Knowledge files as needed. SKILL.md stays in the kit; the setup steps say to skip it if Gemini rejects it, since the Instructions contain it in full.
+## 1.7.0 — 2026-11-29
+Separated the simulator's shared clinical learning engine from learner-specific examination profiles. Added configurable per-exam blueprint/objective tracking, source provenance and verification rules, multi-exam support, and explicit separation of exam coverage, general clinical competency and exam readiness. Added shared competency and remediation record templates and updated onboarding, persistence, user guide, portability and store schema to version 2. Added templates for the competency tracker, learning register, examination profile and blueprint tracker. Existing schema 1 stores are reused and upgraded additively; the Drive layout now lists the schema 2 files. No clinical encounter or safety workflow was intentionally changed.
+
+Packaging: Added a Gemini Gem kit (`dist/clinical-encounter-simulator-gemini-gem.zip`): Gemini-supported files (ten from 1.7.0) that keep the package structure within Gemini's 10-file limit, with setup instructions. `scripts/build_gemini_kit.py` builds it and the GitHub Action rebuilds it with the single file. Skill content is unchanged. The Gem instructions include the full SKILL.md, unchanged, because Gems apply Instructions on every turn but only look up Knowledge files as needed. SKILL.md stays in the kit; the setup steps say to skip it if Gemini rejects it, since the Instructions contain it in full. Releases now publish one download per AI platform (Claude, ChatGPT, Gemini, any AI) with a step-by-step install guide.
 
 ## 1.6.0 — 2026-11-25
 Changed the license from MIT to CC BY-NC 4.0 for this and later versions; earlier versions keep the MIT License. Rewrote the skill description in SKILL.md frontmatter to emphasise medical education, board exam preparation, and real-life clinical encounters, and to say when to use the skill. README now opens with what the simulator does and sample prompts. No clinical or safety content changed.
@@ -401,13 +483,12 @@ Initial modular package from Library master; untouched source included. Adapted 
 Review before institutional deployment and at least annually, or after material guideline/platform changes. Label local adaptations with owner and date.
 
 
-
 ---
 
 ## File: templates/LEARNER_PROFILE.md
 
 # Portable learner profile
-- Profile schema version: 1
+- Profile schema version: 2
 - Profile namespace/label (non-identifying):
 - Storage location or platform workspace (never a public registry):
 - Persistent tracking opt-in date:
@@ -418,16 +499,18 @@ Review before institutional deployment and at least annually, or after material 
 - Learning goal:
 - Specialty focus/intensity:
 - Difficulty mode / manual tier:
+- Examination goal(s) / active profile key(s):
 - Exam framework:
 - Setting:
 - Guideline/jurisdiction preference:
 - Learning mode:
-- Competency themes supported by completed cases:
+- General clinical competency themes supported by completed cases (with session evidence):
+- Examination profiles and target dates (if supplied):
 - Exposure summary and untested areas:
 - Coaching support used:
 - Next practice goals:
 
-Update this file automatically after each completed case when the learner opted in and the host platform supports user-scoped writes. Keep session-by-session detail in `sessions/` and IDs in `SESSIONS_INDEX.md`; this file is the concise cumulative profile. Reconcile from saved sessions to avoid duplicate counts. If this file is being used as a portable fallback, the learner may bring the latest copy into a future chat.
+Update this file automatically after each completed case when the learner opted in and the host platform supports user-scoped writes. Keep each examination blueprint and its objectives in `examinations/<exam-key>/`; never hardwire an exam blueprint into this shared learner profile. Keep session-by-session detail in `sessions/` and IDs in `SESSIONS_INDEX.md`; this file is the concise cumulative profile. Reconcile from saved sessions to avoid duplicate counts. If this file is being used as a portable fallback, the learner may bring the latest copy into a future chat.
 
 Non-identifying and learner-controlled. Pasted summaries are user-supplied context, not verified credentials or complete history.
 
@@ -455,10 +538,13 @@ For a local workspace, this table may be saved as `PROFILE_INDEX.md`. Use non-id
 - Review date / cases included:
 - Learning goals:
 - Comparable case/rubric evidence? Explain:
-- Competency themes and evidence:
+- General clinical competency themes and evidence (linked to session IDs):
+- Examination profile(s) reviewed:
 - Safety events/remediation:
 - Hint support and independent retention:
-- Exposure by domain, setting, age group and acuity:
+- General clinical exposure by domain, setting, age group and acuity:
+- Exam-specific blueprint/objective coverage (report separately for each selected exam):
+- Exam readiness evidence and limitations (do not infer from case count):
 - User-directed vs automatic cases:
 - Under-sampled areas:
 - Learner reflection:
@@ -474,7 +560,7 @@ Avoid false precision in small samples. Exposure is what was sampled; competency
 
 # Session index
 
-Schema version: 1  
+Schema version: 2  
 Last updated (UTC or timezone-labeled):
 
 One row for each saved session record. The session ID is the deduplication key; do not add the same ID twice. For Google Drive, this table is a Google Sheet with the same column names.
@@ -496,7 +582,8 @@ At the end of a session, check this index before writing. If the ID already exis
 - Mode, learner level, setting, guideline framework:
 - Case ID / domain / presentation / acuity / tier:
 - Case user-directed or automatic:
-- Learning objectives:
+- General clinical learning objectives:
+- Examination profile mapping(s), if applicable (exam key, official blueprint category/objective, direct/partial mapping and rationale):
 - Stages completed:
 - Hint support:
 - Case reveal / reasoning summary:
@@ -515,7 +602,8 @@ At the end of a session, check this index before writing. If the ID already exis
 - Priority improvement:
 - Self-correction:
 - Guideline/local verification needed:
-- Next goal:
+- Next general clinical goal:
+- Next exam-specific goal(s):
 No patient identifiers. Formative only.
 
 Save one copy per session under the active learner's private `sessions/` folder when supported. Add its ID to `SESSIONS_INDEX.md`, then update that learner's cumulative profile and progress review. If a retry finds the same ID, update that record rather than adding a duplicate. Never put these records in the shared skill installation folder.
@@ -528,8 +616,8 @@ Save one copy per session under the active learner's private `sessions/` folder 
 
 # Clinical Encounter Simulator profile store
 
-Store marker: `clinical-encounter-simulator-profile-store-v1`
-Schema version: 1
+Store marker: `clinical-encounter-simulator-profile-store-v2`
+Schema version: 2
 Package version initialized with:
 Created (UTC or timezone-labeled):
 Last updated (UTC or timezone-labeled):
@@ -537,3 +625,106 @@ Last updated (UTC or timezone-labeled):
 This marker identifies the dedicated learner-record store. It contains educational practice preferences and progress only. Do not add real patient information, credentials, or access tokens. Keep the folder private to its learner unless they explicitly choose otherwise.
 
 For Google Drive, save this content as a Google Doc titled `CES_STORE_MANIFEST` at the root of `Clinical Encounter Simulator - Profile Store`. For local files, keep it as `STORE_MANIFEST.md`.
+
+
+---
+
+## File: templates/COMPETENCY_TRACKER.md
+
+# Competency tracker
+
+Schema version: 2
+Last updated (UTC or timezone-labeled):
+
+Tracks observed clinical performance across completed cases. It is not an examination blueprint and not a credentialing tool. For Google Drive, use a Google Sheet titled `COMPETENCY_TRACKER` with these columns.
+
+| Competency | Status | Evidence count | Supporting session IDs | Observed evidence / notes | Next reassessment target |
+|---|---|---|---|---|---|
+| History taking | Not assessed | 0 | | | |
+| Physical examination | Not assessed | 0 | | | |
+| Clinical reasoning and differential | Not assessed | 0 | | | |
+| Investigations and interpretation | Not assessed | 0 | | | |
+| Management and prescribing | Not assessed | 0 | | | |
+| Patient safety and prioritisation | Not assessed | 0 | | | |
+| Communication and counselling | Not assessed | 0 | | | |
+| Disposition, follow-up and prevention | Not assessed | 0 | | | |
+| Ethics and professional behaviours | Not assessed | 0 | | | |
+| Teamwork and collaboration | Not assessed | 0 | | | |
+
+Status labels: Not assessed; Limited evidence; Observed once (trend not established); Target for reassessment; Developing; Consistently demonstrated. Every status change cites session IDs and observable behaviour, and distinguishes independent performance from self-correction and coached performance. Do not infer mastery or a stable weakness from one case. Exposure is recorded separately in the session index and progress review. Revisit trends after 3–5 completed cases, or sooner for a significant safety concern. Fictional cases only; no real-patient identifiers.
+
+
+---
+
+## File: templates/LEARNING_REGISTER.md
+
+# Learning and remediation register
+
+Schema version: 2
+Last updated (UTC or timezone-labeled):
+
+Links specific learning needs from completed encounters to actions and later reassessment. For Google Drive, use a Google Sheet titled `LEARNING_REGISTER` with these columns.
+
+| Item ID | Date identified | Source session ID | Learning need / observed gap | Action / resource to review | Status | Reassessment method | Reassessment session ID | Outcome / notes |
+|---|---|---|---|---|---|---|---|---|
+
+Status options: Open; In progress; Pending verification; Reassessed; Closed. Close an item only when a later case or retrieval check provides follow-up evidence; reading a resource alone is not proof of retained competence. Time-sensitive clinical recommendations must be checked against current authoritative guidance and local protocols. Use item IDs `LR-001`, `LR-002`… and never reuse an ID. Fictional cases only; no real-patient identifiers.
+
+
+---
+
+## File: templates/EXAM_PROFILE.md
+
+# Examination profile
+
+Schema version: 2
+
+Create one per examination goal the learner selects, under `profiles/<learner-key>/examinations/<exam-key>/`. For Google Drive, save as a Google Doc titled `EXAM_PROFILE`. This is a learner-specific configuration, never a global simulator default.
+
+- Exam profile ID / key:
+- Status (active / paused / completed / replaced):
+- Owner profile:
+- Configured on (date, timezone-labeled):
+- Exact examination, component/step and version:
+- Jurisdiction:
+- Target sitting or window (if supplied):
+- Learner context relevant to preparation:
+- Jurisdictional practice frame and differences to flag:
+- Official format and logistics (as published; recheck before the sitting):
+- Official blueprint dimensions and weightings, copied exactly with tolerances:
+- Weightings NOT published by the authority (leave unweighted; do not invent):
+- Objective / competency framework:
+- Case-mapping rules for this exam:
+- Known limitations, provisional or unverified details:
+- Official source URLs, titles/versions and publication or effective dates:
+- Date sources last checked:
+- Next scheduled source recheck:
+
+Distinguish official published weights from study-planning tags and model-generated mappings. Never copy one examination's categories or weights into another exam's profile. Exposure and blueprint coverage are not readiness.
+
+
+---
+
+## File: templates/EXAM_BLUEPRINT_TRACKER.md
+
+# Examination blueprint and objectives tracker
+
+Schema version: 2
+Exam profile key:
+Last updated (UTC or timezone-labeled):
+
+For Google Drive, use one Google Sheet titled `EXAM_BLUEPRINT_TRACKER` per exam, with a **Blueprint** tab and an **Objectives** tab. A separate `EXAM_OBJECTIVES_TRACKER` sheet is equally valid; use whichever the store already has and do not duplicate objective rows across both.
+
+## Blueprint tab
+
+One row per officially published blueprint category. If the authority publishes several independent axes, list each axis separately.
+
+| Axis | Official domain | Official target | Tolerance | Cases tagged (count) | Supporting session IDs | Evidence / coverage notes | Study status | Next action |
+|---|---|---|---|---|---|---|---|---|
+
+## Objectives tab
+
+| Objective grouping / role | Coverage status | Supporting session IDs | Evidence / notes | Next action |
+|---|---|---|---|---|
+
+Rules: tag a case only where its actual content supports the mapping, and record direct or partial mapping in the session record. Recalculate counts from indexed sessions rather than accumulating unverified totals. Do not calculate or invent weights for intersections or categories the authority does not weight. Case count is exposure only, not competence, question accuracy or exam readiness. Recheck official sources before the sitting and whenever the authority updates the exam.
