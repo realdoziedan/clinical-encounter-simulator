@@ -19,6 +19,7 @@ FILES = [
     "references/CONSULTATION_WORKFLOW.md",
     "references/SCORING_AND_DEBRIEF.md",
     "references/COACHING_AND_ADAPTIVE_TRAINING.md",
+    "references/EXAMINATION_PROFILES.md",
     "references/SAFETY_AND_QA.md",
     "references/PROFILE_PERSISTENCE.md",
     "docs/ONBOARDING.md",
@@ -32,6 +33,10 @@ FILES = [
     "templates/SESSIONS_INDEX.md",
     "templates/SESSION_RECORD.md",
     "templates/STORE_MANIFEST.md",
+    "templates/COMPETENCY_TRACKER.md",
+    "templates/LEARNING_REGISTER.md",
+    "templates/EXAM_PROFILE.md",
+    "templates/EXAM_BLUEPRINT_TRACKER.md",
 ]
 
 NOTE = (
