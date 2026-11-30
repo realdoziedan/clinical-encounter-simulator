@@ -2,7 +2,7 @@
 name: clinical-encounter-simulator
 description: AI clinical encounter simulator built for medical education. Practise realistic consultations with fictional patients to prepare for board exams and real-life clinical encounters. Covers history, examination, investigations, diagnosis and management across specialties, then gives a scored debrief and targeted coaching. Use for clinical training, board or licensing exam preparation, or sharpening a specialty. Adapts difficulty (Tier 1-5) to performance and can track progress across sessions if the learner opts in. Educational only, not for real patient care.
 metadata:
-  version: "1.7.1"
+  version: "1.7.2"
 ---
 
 # Clinical Encounter Simulator
@@ -445,6 +445,9 @@ Examination profiles are learner-specific and portable. Export the learner profi
 Use semantic versions: major for incompatible behavior/structure; minor for backward-compatible capability; patch for corrections.
 
 For changes, log rationale, files, clinical/safety impact, reviewer and date. Review clinical content with a qualified educator using current local guidance. Update manual fixtures and paths, run the integrity checker, manually review affected flows, compare preserved source hash, inspect ZIP listing, and record release. Before any public release, confirm the right to redistribute every included source file and inspect the preserved master and package for private, identifying, confidential, or otherwise unintended content. Source preservation does not itself grant redistribution rights.
+
+## 1.7.2 — 2026-11-30
+Added a Gemini Skills package (`clinical-encounter-simulator-gemini.zip`) for Gemini's Customize → Skills upload, which is replacing Gems. It keeps the real `references/`, `docs/` and `templates/` paths that SKILL.md cites, puts SKILL.md at the archive root, leaves out the Gem setup file, and reduces the frontmatter to name and description. The Gem kit remains for accounts without Skills. No skill content changed.
 
 ## 1.7.1 — 2026-11-30
 Gemini Gem kit: the ZIP no longer wraps its files in an inner folder. SKILL.md, references/ and the other Knowledge files now sit at the top of the archive, beside GEM-INSTRUCTIONS.txt, so they can be uploaded straight after unzipping. Setup steps updated to match. No skill content changed.

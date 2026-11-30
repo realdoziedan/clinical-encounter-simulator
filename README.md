@@ -1,6 +1,6 @@
 # Clinical Encounter Simulator
 
-**Version 1.7.1** · Practise real consultations before they count.
+**Version 1.7.2** · Practise real consultations before they count.
 
 The Clinical Encounter Simulator turns your AI assistant into a standardized patient and examiner for medical education. You run the encounter from first question to management plan, as you would in a board exam station or on a real ward, then get a scored debrief and coaching on exactly what to improve. It runs as a skill in Claude, ChatGPT, Codex, Gemini and other AI assistants.
 
@@ -33,7 +33,7 @@ This is an educational simulator, not clinical decision support. It must not be 
 |---|---|
 | Claude (claude.ai, desktop, mobile) | [clinical-encounter-simulator-claude.skill](https://github.com/realdoziedan/clinical-encounter-simulator/releases/latest/download/clinical-encounter-simulator-claude.skill) |
 | ChatGPT | [clinical-encounter-simulator-chatgpt.zip](https://github.com/realdoziedan/clinical-encounter-simulator/releases/latest/download/clinical-encounter-simulator-chatgpt.zip) |
-| Gemini | [clinical-encounter-simulator-gemini-gem.zip](https://github.com/realdoziedan/clinical-encounter-simulator/releases/latest/download/clinical-encounter-simulator-gemini-gem.zip) |
+| Gemini | [clinical-encounter-simulator-gemini.zip](https://github.com/realdoziedan/clinical-encounter-simulator/releases/latest/download/clinical-encounter-simulator-gemini.zip) (Skills) or [Gem kit](https://github.com/realdoziedan/clinical-encounter-simulator/releases/latest/download/clinical-encounter-simulator-gemini-gem.zip) |
 | Claude Code or Codex | `npx skills add realdoziedan/clinical-encounter-simulator --skill clinical-encounter-simulator -g -a claude-code -a codex -y` |
 | Any other AI | [clinical-encounter-simulator-any-ai.md](https://github.com/realdoziedan/clinical-encounter-simulator/releases/latest/download/clinical-encounter-simulator-any-ai.md) |
 
