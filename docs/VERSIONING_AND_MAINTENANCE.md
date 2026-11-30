@@ -3,6 +3,9 @@ Use semantic versions: major for incompatible behavior/structure; minor for back
 
 For changes, log rationale, files, clinical/safety impact, reviewer and date. Review clinical content with a qualified educator using current local guidance. Update manual fixtures and paths, run the integrity checker, manually review affected flows, compare preserved source hash, inspect ZIP listing, and record release. Before any public release, confirm the right to redistribute every included source file and inspect the preserved master and package for private, identifying, confidential, or otherwise unintended content. Source preservation does not itself grant redistribution rights.
 
+## 1.7.1 — 2026-11-30
+Gemini Gem kit: the ZIP no longer wraps its files in an inner folder. SKILL.md, references/ and the other Knowledge files now sit at the top of the archive, beside GEM-INSTRUCTIONS.txt, so they can be uploaded straight after unzipping. Setup steps updated to match. No skill content changed.
+
 ## 1.7.0 — 2026-11-29
 Separated the simulator's shared clinical learning engine from learner-specific examination profiles. Added configurable per-exam blueprint/objective tracking, source provenance and verification rules, multi-exam support, and explicit separation of exam coverage, general clinical competency and exam readiness. Added shared competency and remediation record templates and updated onboarding, persistence, user guide, portability and store schema to version 2. Added templates for the competency tracker, learning register, examination profile and blueprint tracker. Existing schema 1 stores are reused and upgraded additively; the Drive layout now lists the schema 2 files. No clinical encounter or safety workflow was intentionally changed.
 
