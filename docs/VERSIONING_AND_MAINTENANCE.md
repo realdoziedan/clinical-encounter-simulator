@@ -3,6 +3,9 @@ Use semantic versions: major for incompatible behavior/structure; minor for back
 
 For changes, log rationale, files, clinical/safety impact, reviewer and date. Review clinical content with a qualified educator using current local guidance. Update manual fixtures and paths, run the integrity checker, manually review affected flows, compare preserved source hash, inspect ZIP listing, and record release. Before any public release, confirm the right to redistribute every included source file and inspect the preserved master and package for private, identifying, confidential, or otherwise unintended content. Source preservation does not itself grant redistribution rights.
 
+## 1.7.3 — 2026-12-01
+When a learner wants progress tracking in Google Drive but Drive is not connected, the simulator now tells them how to connect it on their platform (Gemini, Claude, ChatGPT or other assistants), that a new chat may be needed, never asks for passwords or sign-in codes, and starts the case meanwhile, offering a portable profile until Drive is connected. Guidance is in `docs/PLATFORM_ADAPTERS.md` (Connecting Google Drive), referenced from SKILL.md and onboarding. No clinical or safety content changed.
+
 ## 1.7.2 — 2026-11-30
 Added a Gemini Skills package (`clinical-encounter-simulator-gemini.zip`) for Gemini's Customize → Skills upload, which is replacing Gems. It keeps the real `references/`, `docs/` and `templates/` paths that SKILL.md cites, puts SKILL.md at the archive root, leaves out the Gem setup file, and reduces the frontmatter to name and description. The Gem kit remains for accounts without Skills. No skill content changed.
 

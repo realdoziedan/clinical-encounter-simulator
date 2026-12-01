@@ -63,6 +63,17 @@ Keep the folder private to the learner. If multiple people share it, use separat
 
 In ChatGPT, do not rely on pre-sync from a Drive folder link added as a Project source; use the connected Drive app in the conversation to retrieve the current record. If Drive is unavailable for the account, use a private writable platform workspace or the portable fallback.
 
+## Connecting Google Drive
+
+If the learner wants progress tracking in Google Drive but no Drive tool is available in this chat, do not just say it is unavailable. Tell them, in one or two plain sentences, that they can connect their Google Drive and allow access, and where:
+
+- **Gemini:** turn on the Google Workspace app (it covers Drive) in Gemini's settings, under Apps or Extensions.
+- **Claude:** connect Google Drive under Settings, then Connectors (it can also be found from the + or tools menu in a chat).
+- **ChatGPT:** connect Google Drive under Settings, then Apps (or Connectors).
+- **Other assistants:** look for apps, connectors, extensions or integrations in the settings.
+
+Menu names change, so describe the place rather than insisting on exact labels. Say they may need to start a new chat after connecting, and that their existing store will be found then. Never ask for a Google password, sign-in code, OAuth code or a link to bypass sign-in; connecting happens only through the platform's own settings. Then carry on: start the case meanwhile, and at the end offer the updated portable profile if Drive is still not connected.
+
 ## Record locations
 
 For a writable OpenClaw-style workspace, use this layout outside the installed skill directory:

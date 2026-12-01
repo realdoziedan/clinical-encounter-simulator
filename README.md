@@ -1,6 +1,6 @@
 # Clinical Encounter Simulator
 
-**Version 1.7.2** · Practise real consultations before they count.
+**Version 1.7.3** · Practise real consultations before they count.
 
 The Clinical Encounter Simulator turns your AI assistant into a standardized patient and examiner for medical education. You run the encounter from first question to management plan, as you would in a board exam station or on a real ward, then get a scored debrief and coaching on exactly what to improve. It runs as a skill in Claude, ChatGPT, Codex, Gemini and other AI assistants.
 
