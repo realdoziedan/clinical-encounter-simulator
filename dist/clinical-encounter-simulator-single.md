@@ -2,7 +2,7 @@
 name: clinical-encounter-simulator
 description: AI clinical encounter simulator built for medical education. Practise realistic consultations with fictional patients to prepare for board exams and real-life clinical encounters. Covers history, examination, investigations, diagnosis and management across specialties, then gives a scored debrief and targeted coaching. Use for clinical training, board or licensing exam preparation, or sharpening a specialty. Adapts difficulty (Tier 1-5) to performance and can track progress across sessions if the learner opts in. Educational only, not for real patient care.
 metadata:
-  version: "1.7.2"
+  version: "1.7.3"
 ---
 
 # Clinical Encounter Simulator
@@ -36,7 +36,7 @@ For every exam profile, record exam name/version, jurisdiction, target date/wind
 After each completed case and reliable debrief, update persistent records only if the learner opted in and the platform's private read/write storage was verified. Then update that learner's session record, cumulative profile, general exposure/competency summaries, relevant examination-profile coverage, and next-practice targets. Use only storage scoped to the active user/workspace, never a shared global profile. Do not ask the learner to approve routine updates inside the established profile area, except for platform-required confirmations. Consider case tier, observed opportunity, stage completion, hint support, setting, quality, variation, and relevance to each selected examination profile. Tag a case to an examination blueprint only where the case actually supports the mapping. Keep general clinical competency separate from exam-specific blueprint exposure, and both separate from exam readiness. Do not infer mastery from one case or deficiency from one unusually difficult case. Track performance separately from exposure. Recalculate coverage from indexed sessions rather than accumulating unverified totals. If the learner opted out, do not create or write learner records; provide a portable record only if requested. If the learner opted in but persistent storage or write access is unavailable, say so plainly and provide the updated profile/session record in a portable form; do not pretend to remember or save it. See `references/COACHING_AND_ADAPTIVE_TRAINING.md`, `references/EXAMINATION_PROFILES.md`, `references/PROFILE_PERSISTENCE.md`, and `templates/`.
 
 ## Platform use
-Plain Markdown is the portable source of behavior. Simulations need no external tools, code, or database. Profile automation requires platform persistence and file-write capability; detect the actual capability and follow `references/PROFILE_PERSISTENCE.md`. See `docs/PORTABILITY.md`.
+Plain Markdown is the portable source of behavior. Simulations need no external tools, code, or database. Profile automation requires platform persistence and file-write capability; detect the actual capability and follow `references/PROFILE_PERSISTENCE.md`. If the learner wants Drive tracking but Google Drive is not connected, tell them how to connect it on their platform (see Connecting Google Drive in `docs/PLATFORM_ADAPTERS.md`), then carry on and offer a portable profile until it is connected. See `docs/PORTABILITY.md`.
 
 
 
@@ -295,7 +295,7 @@ A genuinely new learner begins with brief onboarding unless they supply an exist
 
 Defaults: background unspecified; broad clinical development; balanced mix; adaptive Tier 3; no examination profile unless selected by the learner; varied setting; current evidence with local assumptions stated; assessment mode; full encounter. Confirm the summary and proceed on clear acceptance/instruction. Do not repeat onboarding in the same conversation.
 
-When the learner opts in and private write-capable storage is available, search/reuse or create the store as described in `PLATFORM_ADAPTERS.md`, then create a learner profile, session folder/index, general competency tracker, learning/remediation register, progress review, and a separate examination profile/tracker for each selected exam goal. Do not create an exam tracker when no exam goal has been selected. Verify each saved change. If the Drive connector is not connected, guide the learner to connect it in the platform UI; do not handle credentials or OAuth codes. If storage is unavailable, say what the platform can and cannot retain and offer an updated portable profile. Never claim cross-chat history that is not supplied. Full workflow: `../references/PROFILE_PERSISTENCE.md` and `PLATFORM_ADAPTERS.md`.
+When the learner opts in and private write-capable storage is available, search/reuse or create the store as described in `PLATFORM_ADAPTERS.md`, then create a learner profile, session folder/index, general competency tracker, learning/remediation register, progress review, and a separate examination profile/tracker for each selected exam goal. Do not create an exam tracker when no exam goal has been selected. Verify each saved change. If the Drive connector is not connected, tell the learner how to connect it on their platform (see Connecting Google Drive in `PLATFORM_ADAPTERS.md`) and carry on meanwhile; do not handle credentials or OAuth codes. If storage is unavailable, say what the platform can and cannot retain and offer an updated portable profile. Never claim cross-chat history that is not supplied. Full workflow: `../references/PROFILE_PERSISTENCE.md` and `PLATFORM_ADAPTERS.md`.
 
 
 
@@ -390,6 +390,17 @@ Keep the folder private to the learner. If multiple people share it, use separat
 
 In ChatGPT, do not rely on pre-sync from a Drive folder link added as a Project source; use the connected Drive app in the conversation to retrieve the current record. If Drive is unavailable for the account, use a private writable platform workspace or the portable fallback.
 
+## Connecting Google Drive
+
+If the learner wants progress tracking in Google Drive but no Drive tool is available in this chat, do not just say it is unavailable. Tell them, in one or two plain sentences, that they can connect their Google Drive and allow access, and where:
+
+- **Gemini:** turn on the Google Workspace app (it covers Drive) in Gemini's settings, under Apps or Extensions.
+- **Claude:** connect Google Drive under Settings, then Connectors (it can also be found from the + or tools menu in a chat).
+- **ChatGPT:** connect Google Drive under Settings, then Apps (or Connectors).
+- **Other assistants:** look for apps, connectors, extensions or integrations in the settings.
+
+Menu names change, so describe the place rather than insisting on exact labels. Say they may need to start a new chat after connecting, and that their existing store will be found then. Never ask for a Google password, sign-in code, OAuth code or a link to bypass sign-in; connecting happens only through the platform's own settings. Then carry on: start the case meanwhile, and at the end offer the updated portable profile if Drive is still not connected.
+
 ## Record locations
 
 For a writable OpenClaw-style workspace, use this layout outside the installed skill directory:
@@ -445,6 +456,9 @@ Examination profiles are learner-specific and portable. Export the learner profi
 Use semantic versions: major for incompatible behavior/structure; minor for backward-compatible capability; patch for corrections.
 
 For changes, log rationale, files, clinical/safety impact, reviewer and date. Review clinical content with a qualified educator using current local guidance. Update manual fixtures and paths, run the integrity checker, manually review affected flows, compare preserved source hash, inspect ZIP listing, and record release. Before any public release, confirm the right to redistribute every included source file and inspect the preserved master and package for private, identifying, confidential, or otherwise unintended content. Source preservation does not itself grant redistribution rights.
+
+## 1.7.3 — 2026-12-01
+When a learner wants progress tracking in Google Drive but Drive is not connected, the simulator now tells them how to connect it on their platform (Gemini, Claude, ChatGPT or other assistants), that a new chat may be needed, never asks for passwords or sign-in codes, and starts the case meanwhile, offering a portable profile until Drive is connected. Guidance is in `docs/PLATFORM_ADAPTERS.md` (Connecting Google Drive), referenced from SKILL.md and onboarding. No clinical or safety content changed.
 
 ## 1.7.2 — 2026-11-30
 Added a Gemini Skills package (`clinical-encounter-simulator-gemini.zip`) for Gemini's Customize → Skills upload, which is replacing Gems. It keeps the real `references/`, `docs/` and `templates/` paths that SKILL.md cites, puts SKILL.md at the archive root, leaves out the Gem setup file, and reduces the frontmatter to name and description. The Gem kit remains for accounts without Skills. No skill content changed.
